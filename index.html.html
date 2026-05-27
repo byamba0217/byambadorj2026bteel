@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photoshop Монгол Заавар</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #1473E6;
+    --blue-light: #E6F1FB;
+    --blue-dark: #0C5DBF;
+    --bg: #F8F9FA;
+    --surface: #FFFFFF;
+    --border: #E2E4E7;
+    --text: #1A1A1A;
+    --text-muted: #6B7280;
+    --text-light: #9CA3AF;
+    --radius: 10px;
+    --radius-lg: 14px;
+    --shadow: 0 1px 4px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    gap: 1rem;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--blue);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 20px; height: 20px; }
+  .logo-text { font-size: 16px; font-weight: 600; color: var(--text); }
+  .logo-sub { font-size: 12px; color: var(--text-muted); }
+  .header-search {
+    flex: 1; max-width: 400px;
+    position: relative;
+  }
+  .header-search input {
+    width: 100%;
+    padding: 9px 16px 9px 40px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .header-search input:focus { border-color: var(--blue); background: #fff; }
+  .search-icon {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: var(--text-muted);
+  }
+  .header-stats {
+    display: flex; gap: 1rem; font-size: 13px; color: var(--text-muted);
+  }
+  .stat-pill {
+    background: var(--blue-light);
+    color: var(--blue);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #0A2F6E 0%, #1473E6 50%, #0E7D7D 100%);
+    padding: 3.5rem 2rem;
+    text-align: center;
+    color: #fff;
+  }
+  .hero h1 { font-size: 2.2rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .hero p { font-size: 1.05rem; opacity: 0.85; max-width: 520px; margin: 0 auto 1.5rem; }
+  .hero-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .hero-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 13px;
+  }
+
+  /* ===== MAIN ===== */
+  .main { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+  /* filters removed */
+
+  /* ===== GRID ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--blue);
+  }
+  .card-thumb {
+    height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-thumb svg { width: 80px; height: 80px; }
+  .card-body { padding: 1rem 1.1rem 1.1rem; }
+  .card-header-row { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 4px; }
+  .card-name { font-size: 15px; font-weight: 600; color: var(--text); }
+  .card-mn { font-size: 13px; color: var(--blue); font-weight: 500; margin-bottom: 6px; }
+  .card-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+  .card-footer { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .tag {
+    font-size: 11px; font-weight: 500;
+    padding: 3px 9px; border-radius: 5px;
+  }
+  .tag-basic { background: #EAF3DE; color: #3B6D11; }
+  .tag-mid   { background: #FFF3CD; color: #856404; }
+  .tag-adv   { background: #FAECE7; color: #993C1D; }
+  .shortcut-badge {
+    font-size: 11px; font-family: monospace;
+    background: #F3F4F6; border: 1px solid #E5E7EB;
+    border-radius: 4px; padding: 2px 7px;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+  .card-more-btn {
+    margin-top: 8px; width: 100%;
+    padding: 7px; font-size: 13px; font-family: inherit;
+    border: 1px solid var(--border); border-radius: 7px;
+    background: transparent; cursor: pointer; color: var(--blue);
+    transition: background 0.12s;
+  }
+  .card-more-btn:hover { background: var(--blue-light); }
+
+  /* ===== SECTION HEADINGS ===== */
+  .section-title {
+    font-size: 18px; font-weight: 600;
+    color: var(--text); margin: 2rem 0 1rem;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--blue);
+    display: inline-block;
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 200;
+    align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    max-width: 660px; width: 100%;
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  }
+  .modal-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 1rem;
+    position: sticky; top: 0; background: var(--surface);
+    z-index: 10;
+  }
+  .modal-title { font-size: 20px; font-weight: 600; margin-bottom: 3px; }
+  .modal-subtitle { font-size: 14px; color: var(--text-muted); }
+  .modal-close {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; width: 34px; height: 34px;
+    cursor: pointer; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--text-muted);
+    transition: background 0.12s;
+  }
+  .modal-close:hover { background: var(--border); }
+  .modal-body { padding: 1.5rem; }
+
+  .modal-video {
+    background: linear-gradient(135deg, #0A2F6E, #1473E6);
+    border-radius: var(--radius);
+    height: 200px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px; margin-bottom: 1.5rem; cursor: pointer;
+    transition: opacity 0.15s;
+    position: relative; overflow: hidden;
+  }
+  .modal-video:hover { opacity: 0.92; }
+  .modal-video-label { color: rgba(255,255,255,0.8); font-size: 14px; }
+  .play-circle {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.5);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play-circle svg { width: 22px; height: 22px; margin-left: 3px; }
+
+  .modal-section-title {
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .modal-info-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
+    background: var(--bg); border-radius: 8px;
+    margin-bottom: 1rem;
+  }
+  .modal-info-row span:first-child { font-size: 13px; color: var(--text-muted); }
+  .shortcut-key {
+    font-family: monospace; font-size: 13px; font-weight: 600;
+    background: var(--surface); border: 1px solid var(--border);
+    border-bottom: 3px solid var(--border);
+    border-radius: 5px; padding: 2px 10px;
+    color: var(--text);
+  }
+  .modal-uses { display: flex; gap: 6px; flex-wrap: wrap; }
+  .use-pill {
+    background: var(--blue-light); color: var(--blue);
+    font-size: 12px; padding: 3px 10px; border-radius: 20px;
+  }
+
+  .steps-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.25rem; }
+  .step-item { display: flex; gap: 12px; align-items: flex-start; }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--blue); color: #fff;
+    font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .step-text { font-size: 14px; color: var(--text-muted); line-height: 1.6; padding-top: 4px; }
+  .step-text code {
+    background: #F3F4F6; border-radius: 3px;
+    padding: 1px 5px; font-family: monospace; font-size: 12px; color: var(--text);
+  }
+
+  .tip-box {
+    background: var(--blue-light);
+    border-left: 4px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+    margin-bottom: 1rem;
+  }
+  .tip-box strong { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--blue); }
+  .tip-box p { font-size: 13px; color: #1A4A8A; margin-top: 4px; line-height: 1.55; }
+
+  .warning-box {
+    background: #FFF3CD;
+    border-left: 4px solid #F59E0B;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+    margin-bottom: 1rem;
+  }
+  .warning-box strong { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #92400E; }
+  .warning-box p { font-size: 13px; color: #78350F; margin-top: 4px; }
+
+  .modal-actions { display: flex; gap: 10px; margin-top: 1.25rem; }
+  .btn-primary {
+    flex: 1; padding: 10px;
+    background: var(--blue); color: #fff;
+    border: none; border-radius: 8px;
+    font-size: 14px; font-family: inherit; font-weight: 500;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--blue-dark); }
+  .btn-secondary {
+    padding: 10px 18px;
+    background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    font-size: 14px; font-family: inherit;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .btn-secondary:hover { background: var(--border); }
+
+  /* ===== EMPTY ===== */
+  .empty-state {
+    text-align: center; padding: 4rem 2rem;
+    color: var(--text-muted);
+    display: none;
+  }
+  .empty-state svg { width: 60px; height: 60px; opacity: 0.3; margin-bottom: 1rem; }
+  .empty-state h3 { font-size: 16px; margin-bottom: 6px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #1A1A1A; color: rgba(255,255,255,0.6);
+    text-align: center; padding: 1.5rem;
+    margin-top: 4rem; font-size: 13px;
+  }
+  footer strong { color: #fff; }
+
+  /* ===== THUMB BACKGROUNDS ===== */
+  .card-thumb {
+    background: #1C1C1C;
+  }
+  .card-thumb svg { width: 72px; height: 72px; }
+
+  @media(max-width: 600px){
+    .hero h1 { font-size: 1.5rem; }
+    .header-stats { display: none; }
+    .main { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="16" height="16" rx="3" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1.5"/>
+          <path d="M7 6h2.5a2.5 2.5 0 010 5H7V6z" fill="white"/>
+          <path d="M7 11h3l2 5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">PS Монгол Заавар</div>
+        <div class="logo-sub">Монгол заавар</div>
+      </div>
+    </a>
+    <div class="header-search">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Функц хайх... (жишх: давхарга, маск)" oninput="applyFilters()">
+    </div>
+    <div class="header-stats">
+      <span class="stat-pill" id="totalCount">43 функц</span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>🎨 Adobe Photoshop</h1>
+  <p>Photoshop-ийн бүх гол функцуудыг Монгол хэлээр алхам алхмаар сур. Жишээ, зөвлөгөө бүхий бүх заавар.</p>
+  <div class="hero-badges">
+    <span class="hero-badge">✅ 43 функц</span>
+    <span class="hero-badge">📚 Монгол тайлбар</span>
+    <span class="hero-badge">⌨️ Shortcuts</span>
+    <span class="hero-badge">💡 Алхам алхмаар</span>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- GRID -->
+  <div class="grid" id="cardGrid"></div>
+  <div class="empty-state" id="emptyState">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <h3>Хайлтын үр дүн олдсонгүй</h3>
+    <p>Өөр үгээр хайна уу</p>
+  </div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="mTitle"></div>
+        <div class="modal-subtitle" id="mSub"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-video" id="mVideo" onclick="toggleVideo()">
+        <div class="play-circle">
+          <svg viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <div class="modal-video-label" id="mVideoLabel">YouTube дээр үзэх (товших)</div>
+      </div>
+
+      <div class="modal-section-title">Товчлол & ангилал</div>
+      <div class="modal-info-row">
+        <span>Товчлол:</span>
+        <span class="shortcut-key" id="mShortcut"></span>
+        <span style="margin-left:auto;" id="mTagEl"></span>
+      </div>
+
+      <div class="modal-section-title" style="margin-top:1rem;">Хэрэглэх тохиолдол</div>
+      <div class="modal-uses" id="mUses" style="margin-bottom:1.25rem;"></div>
+
+      <div class="modal-section-title">Алхам алхмаар заавар</div>
+      <ul class="steps-list" id="mSteps"></ul>
+
+      <div id="mTip"></div>
+      <div id="mWarn"></div>
+
+      <div class="modal-section-title">Холбоотой функцүүд</div>
+      <div class="modal-uses" id="mRelated" style="margin-bottom:1.25rem;"></div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" id="mYTBtn" onclick="openYouTube()">▶ YouTube дээр үзэх</button>
+        <button class="btn-secondary" onclick="closeModal()">Хаах</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Photoshop Монгол Заавар</strong> · Adobe Photoshop-ийн 43 гол функцийг Монгол хэлээр тайлбарласан интерактив заавар
+</footer>
+
+<script>
+const TOOLS = [
+  // ===== ДАВХАРГА =====
+  {id:'layers',name:'Layers Panel',mn:'Давхаргын самбар',cat:['basic','layer'],shortcut:'F7',
+   desc:'Зургийн давхаргуудыг удирдах самбар. Нэмэх, устгах, дарааллыг өөрчлөх боломжтой.',
+   uses:['Зурган дизайн','Нийлмэл зураг','Текст нэмэх'],
+   steps:['<code>Window → Layers</code> цэсийг нээнэ','+ товч дарж шинэ давхарга нэмнэ','Давхаргыг чирж дарааллыг өөрчилнө','Нүдний дүрс дарж харагдацыг асааж унтраана','Давхарга дээр давхар дарж нэрийг өөрчилнө'],
+   tip:'Давхарга бүрт утга учиртай нэр өг: "Layer 1", "Layer 2" биш "Арьс", "Нүд", "Ар дэвсгэр" гэх мэт. Олон давхаргатай үед хайхад маш их цаг хэмнэнэ. Мөн <code>Ctrl+G</code> дарж бүлэглэвэл том файлтай ажиллахад цэгцтэй байна.',
+   warn:'', related:['Layer Mask','Smart Object','Blend Modes'],
+   bg:'basic'},
+  {id:'layermask',name:'Layer Mask',mn:'Давхаргын маск',cat:['mid','layer'],shortcut:'',
+   desc:'Давхаргын аль хэсгийг харуулах, нуухыг хар-цагаан будгаар тодорхойлно. Устгалгүй засвар хийх аргачлал.',
+   uses:['Ар дэвсгэр арилгах','Зөөлөн холболт','Хэсэгчилсэн эффект'],
+   steps:['Давхаргаа сонгоно','<code>Layer → Layer Mask → Reveal All</code> дарна','Хар будгаар нуух, цагаан будгаар харуулах хэсэг зурна','Gradient ашиглаж зөөлөн шилжилт хийнэ','Маскыг <code>Alt+дарж</code> үзнэ'],
+   tip:'Маск дээр ажиллаж байгаа эсэхээ давхаргын самбарын хүрээгээр шалгаарай: маск сонгогдсон бол цагаан хүрээтэй байна, зураг сонгогдсон бол өөр хүрээтэй байна. Олон дизайнер маск биш зураг дээрээ зурж байгаагаа мэдэлгүй цаг алдагддаг. Мөн зөвхөн хар, цагаан, саарал өнгө ашигла — бусад өнгө ажиллахгүй.',
+   warn:'', related:['Layers Panel','Pen Tool','Quick Selection'], bg:'mid'},
+  {id:'clippingmask',name:'Clipping Mask',mn:'Хайчлах маск',cat:['mid','layer'],shortcut:'Ctrl+Alt+G',
+   desc:'Доорх давхаргын хэлбэрийг маск болгон ашиглан дээрх давхаргыг хязгаарлана.',
+   uses:['Текст дотор зургийн бүтэц','Хэлбэр дотор зураг','Нарийн засвар'],
+   steps:['Хоёр давхарга бэлдэнэ (доор хэлбэр, дээр зурган агуулга)','Дээрх давхарга дээр <code>Right-click → Create Clipping Mask</code> дарна','Эсвэл <code>Ctrl+Alt+G</code> товчийг дарна'],
+   tip:'Texture буюу pattern давхаргыг текст эсвэл хэлбэр дээр Clipping Mask болгон ашиглавал маш гоё эффект гардаг. Жишээлбэл, "MONGOLIA" гэсэн том үсгийн дотор уулын зураг харуулж болно. Clipping Mask-ийг тайлахдаа мөн <code>Ctrl+Alt+G</code> дарна.',
+   warn:'', related:['Layer Mask','Layers Panel'], bg:'mid'},
+  {id:'blendmodes',name:'Blend Modes',mn:'Холих горим',cat:['mid','layer'],shortcut:'Shift++/-',
+   desc:'Давхаргыг доорх давхаргатай хэрхэн нэгтгэхийг тодорхойлно. Multiply, Screen, Overlay зэрэг 27 горим.',
+   uses:['Гэрлийн эффект','Бүтэц нэмэх','Өнгийн тохируулга'],
+   steps:['Давхаргаа сонгоно','<code>Normal</code> гэсэн цэсийг дарна','Жагсаалтаас горимоо сонгоно','<code>Opacity</code> тохируулж эрчмийг бууруулна'],
+   tip:'Хамгийн түгээмэл хэрэглэгддэг горимууд: <b>Multiply</b> — давхарлан бараандуулах (усан будгийн нөлөө), <b>Screen</b> — гэрэлтүүлэх (гэрлийн цацраг нэмэх), <b>Overlay</b> — контраст нэмэх (бүтэц давхарлах). Давхаргын Move Tool идэвхтэй үед <code>Shift++</code> дарж бүх горимыг хурдан туршиж болно.',
+   warn:'', related:['Layers Panel','Adjustment Layers'], bg:'mid'},
+  {id:'smartobj',name:'Smart Object',mn:'Ухаалаг объект',cat:['adv','layer'],shortcut:'',
+   desc:'Чанар алдалгүй масштаблах боломж олгодог давхаргын төрөл. RAW болон вектор файл оруулахад хэрэглэнэ.',
+   uses:['Чанар алдалгүй томруулах','Smart Filter','Linked objects'],
+   steps:['Давхарга дээр <code>Right-click → Convert to Smart Object</code>','<code>Ctrl+T</code> дарж чөлөөтэй масштаблана','Дотоод агуулгыг нээхийн тулд давхарга дээр давхар дарна','Хадгалаад хаавал өөрчлөлт автоматаар шинэчлэгдэнэ'],
+   tip:'Лого, дүрс зэрэг дахин дахин хэмжээ өөрчлөх шаардлагатай давхаргыг үргэлж Smart Object болго. Энгийн давхаргыг жижигрүүлж дахин томруулвал пиксел бүдэгрэх боловч Smart Object тийм биш. Мөн нэг Smart Object-ийг хэд хэдэн газар ашиглаж байвал нэгийг өөрчлөхөд бүгд шинэчлэгдэнэ.',
+   warn:'Smart Object дээр Brush, Eraser, Clone Stamp шууд ажиллахгүй. Растержуулах (<code>Right-click → Rasterize</code>) шаардлагатай — гэхдээ растержуулсны дараа Smart Object-ийн давуу тал алдагдана.',
+   related:['Filters','Layers Panel','Transform'], bg:'adv'},
+  {id:'grouplink',name:'Group & Link Layers',mn:'Давхарга бүлэглэх',cat:['basic','layer'],shortcut:'Ctrl+G',
+   desc:'Олон давхаргыг бүлэглэж эсвэл холбон нэгэн зэрэг зөөх, трансформлох боломж олгоно.',
+   uses:['Давхарга цэгцлэх','Нэгэн зэрэг зөөх','Ерөнхий байгуулалт'],
+   steps:['Олон давхаргыг <code>Ctrl+дарж</code> сонгоно','<code>Ctrl+G</code> дарж бүлэглэнэ','Холбохын тулд сонгоод chain дүрс дарна'],
+   tip:'Бүлгийн дотор бүлэг үүсгэж "Толгой", "Биеийн хэсэг", "Ар дэвсгэр" гэх мэт шатлалт бүтэц хий. Бүлгийн Opacity-г тохируулвал дотоод бүх давхарга нөлөөлнө. Бүлгийг задлахдаа <code>Ctrl+Shift+G</code> дарна.',
+   warn:'', related:['Layers Panel','Transform'], bg:'basic'},
+
+  // ===== ХЭРЭГСЭЛ =====
+  {id:'move',name:'Move Tool',mn:'Зөөх хэрэгсэл',cat:['basic','tools'],shortcut:'V',
+   desc:'Давхарга эсвэл сонгогдсон хэсгийг зурагт дотор эсвэл бусад зураг руу зөөнө.',
+   uses:['Давхарга байршуулах','Объект зөөх','Auto-Select ашиглах'],
+   steps:['<code>V</code> дарж Move идэвхжүүлнэ','Давхаргаа дарж чирнэ','Arrow key ашиглаж 1px-ээр нарийн тохируулна','<code>Shift+Arrow</code> дарж 10px-ээр зөөнө'],
+   tip:'Auto-Select идэвхтэй байхад буруу давхарга сонгогдоод байвал Options барны Auto-Select-ийг унтраа, эсвэл <code>Ctrl</code> дарж зөвхөн тухайн дарсан үедээ Auto-Select ажиллуулна. Давхаргыг нарийн байрлуулахад Smart Guides (<code>View → Show → Smart Guides</code>) маш хэрэгтэй.',
+   warn:'', related:['Transform','Selection Tool'], bg:'basic'},
+  {id:'selection',name:'Marquee Selection',mn:'Тэгш өнцөгт сонголт',cat:['basic','tools'],shortcut:'M',
+   desc:'Тэгш өнцөгт эсвэл эллипс хэлбэрийн сонголт хийж тэр хэсгийг засварлана.',
+   uses:['Хэсэг таслах','Хэсэгт эффект хэрэглэх','Баримт сонгох'],
+   steps:['<code>M</code> дарж идэвхжүүлнэ','Зурагт чирж сонголт хийнэ','<code>Shift+чирж</code> сонголтод нэмнэ','<code>Alt+чирж</code> сонголтоос хасна','<code>Ctrl+D</code> дарж сонголт цуцална'],
+   tip:'Сонголт хийж дараад <code>Space</code> дарсаар байж чирвэл сонголтоо хөдөлгөж болно — байрлалыг засахад маш хэрэгтэй арга. Тодорхой хэмжээний сонголт хийхдээ Options-д Width, Height утга оруулна (жишх: 100px × 100px).',
+   warn:'', related:['Lasso Tool','Quick Selection','Pen Tool'], bg:'basic'},
+  {id:'lasso',name:'Lasso Tool',mn:'Лассо сонгогч',cat:['basic','tools'],shortcut:'L',
+   desc:'Чөлөөт хэлбэрийн сонголт хийдэг хэрэгсэл. Polygonal болон Magnetic Lasso хувилбарууд бий.',
+   uses:['Нарийн хэлбэр сонгох','Тогтмол бус ирмэг','Хурдан хасах'],
+   steps:['<code>L</code> дарж Lasso идэвхжүүлнэ','Объектын ирмэгийг дагуулан чирнэ','Эхлэлийн цэг рүү буцаж хаана','Magnetic Lasso: <code>Shift+L</code> дарна'],
+   tip:'Polygonal Lasso (<code>Shift+L</code> дарж солих) нь шулуун ирмэгтэй объект сонгоход хамгийн хурдан. Хаагаагүй байхдаа <code>Delete</code> дарж сүүлийн цэгийг устгаж болно. Magnetic Lasso-д Frequency утгыг нэмэгдүүлвэл илүү олон цэг тавьж нарийн мөшгинө.',
+   warn:'', related:['Pen Tool','Quick Selection','Select & Mask'], bg:'basic'},
+  {id:'quickselect',name:'Quick Selection',mn:'Хурдан сонголт',cat:['basic','tools'],shortcut:'W',
+   desc:'AI ашиглан ижил өнгийн хэсгийг автоматаар сонгодог хурдан хэрэгсэл.',
+   uses:['Ар дэвсгэр хасах','Объект сонгох','Remove Background'],
+   steps:['<code>W</code> дарж идэвхжүүлнэ','Объект дээр дарж/чирж сонгоно','<code>Shift</code> дарж нэмж сонгоно','<code>Alt</code> дарж хасна','<code>Select & Mask</code> дарж ирмэгийг нарийлна'],
+   tip:'Сойзны хэмжээг томоор тавиад (<code>]</code> дарж) объектын голоос эхлэж чир — гадна ирмэгт очоод жижиг болго. Гэрлийн ялгаа тод байх тусам автомат сонголт нарийн гарна. Сонгосны дараа заавал <code>Select & Mask</code> дарж ирмэгийг цэвэрлэ.',
+   warn:'', related:['Select & Mask','Lasso Tool','Object Selection'], bg:'basic'},
+  {id:'brush',name:'Brush Tool',mn:'Зурах сойз',cat:['basic','tools'],shortcut:'B',
+   desc:'Зурагт гараар зурах, будах үндсэн хэрэгсэл. Хэмжээ, зөөлөн байдал, тунгалагийг тохируулна.',
+   uses:['Маск засварлах','Текстур нэмэх','Гараар зурах'],
+   steps:['<code>B</code> дарж сойз идэвхжүүлнэ','<code>[</code> <code>]</code> дарж хэмжээ тохируулна','<code>Shift+[</code> <code>]</code> дарж зөөлөн байдлыг тохируулна','Opacity, Flow тохируулна'],
+   tip:'Гарын чичиргээг арилгахын тулд Options дахь Smoothing-ийг 10–30% тавь. Opacity-г тоон товчоор хурдан тохируулна: <code>1</code>=10%, <code>5</code>=50%, <code>0</code>=100%. Маск дээр зурахдаа Hardness 0%-тай зөөлөн сойз ашиглавал ирмэг байгалийн харагдана.',
+   warn:'', related:['Layer Mask','Eraser Tool','Clone Stamp'], bg:'basic'},
+  {id:'eraser',name:'Eraser Tool',mn:'Арилгах хэрэгсэл',cat:['basic','tools'],shortcut:'E',
+   desc:'Давхаргын хэсгийг устгаж тунгалаг болгоно. Background Eraser болон Magic Eraser хувилбар бий.',
+   uses:['Хэсэг арилгах','Ар дэвсгэр хасах'],
+   steps:['<code>E</code> дарж идэвхжүүлнэ','Устгах хэсэг дээр зурна','Background Eraser: ар дэвсгэр устгахад хэрэглэнэ'],
+   tip:'Eraser Tool ашиглахаас өмнө Layer Mask үүсгэж хар будгаар "устга" — жинхэнэ устгалаас ялгаа нь хэзээд буцааж сэргээж болно. Мэргэжлийн дизайнерууд Eraser-ийг ховор хэрэглэж Layer Mask-ийг давуу үздэг.',
+   warn:'Eraser-ээр устгасан пикселийг сэргээх боломжгүй — заавал Layer Mask ашиглах нь аюулгүй.',
+   related:['Layer Mask','Brush Tool'], bg:'basic'},
+  {id:'crop',name:'Crop Tool',mn:'Тайрах хэрэгсэл',cat:['basic','tools'],shortcut:'C',
+   desc:'Зургийн хэрэггүй хэсгийг таслан хаяж зөвхөн хэрэгтэй хэсгийг авна.',
+   uses:['Хэмжээ тохируулах','Харьцаа тохируулах','Perspective засах'],
+   steps:['<code>C</code> дарж Crop идэвхжүүлнэ','Дээд хэсэгт харьцааг тохируулна (16:9, 1:1 г.м.)','Хүрээ зурна','<code>Enter</code> дарж хусна'],
+   tip:'Options дахь "Delete Cropped Pixels" чагтыг болиулвал хусагдсан хэсэг далд байдлаар хадгалагдана — хожим буцааж гаргаж болно. Perspective Crop Tool (<code>Shift+C</code>) ашиглан хэлбийсэн зургийг (жишх: буруу өнцгөөс авсан баримт) тэгшлэж болно.',
+   warn:'', related:['Canvas Size','Image Size'], bg:'basic'},
+  {id:'text',name:'Text Tool',mn:'Текстийн хэрэгсэл',cat:['basic','tools'],shortcut:'T',
+   desc:'Зурагт текст нэмэх хэрэгсэл. Point Text болон Paragraph Text хэлбэрүүд бий.',
+   steps:['<code>T</code> дарж текст идэвхжүүлнэ','Point Text: зурагт дарна','Paragraph Text: хүрээ зурна','Character/Paragraph самбараар формат тохируулна'],
+   tip:'Урт текст оруулахдаа Point Text биш Paragraph Text (хүрээ зурж) ашигла — мөр дуусахад автоматаар хугалагдана. Текст давхаргыг хэзээ ч растержуулж болохгүй — растержуулсны дараа засаж болохгүй болно. Фонтыг солихдоо давхаргыг сонгоод Character самбараас шууд сонгоно.',
+   warn:'Текстийг растержуулахаасаа өмнө хадгалж авна — растержуулсан текстийг засаж болохгүй.',
+   uses:['Гарчиг нэмэх','Постер','Ном бүрхүүл'], related:['Character Panel','Smart Object'], bg:'basic'},
+  {id:'pentool',name:'Pen Tool',mn:'Үзэгний хэрэгсэл',cat:['adv','tools'],shortcut:'P',
+   desc:'Математикийн нарийн Bezier муруйгаар контур буюу замаас нарийн сонголт хийдэг хүчирхэг хэрэгсэл.',
+   uses:['Нарийн ирмэгийн сонголт','Вектор зам','Логоны контур'],
+   steps:['<code>P</code> дарж Pen идэвхжүүлнэ','Зургийн объектын ирмэгийг дагуулан цэгүүд тавина','Anchor цэгнээс чирж муруй шугам үүсгэнэ','Замаа хаасны дараа <code>Right-click → Make Selection</code>'],
+   tip:'Pen Tool-ийг эзэмших хамгийн хурдан арга: хулгана дарангуут чирэх биш, дарж тавь, дарж тавь гэж практик хий. Anchor цэгийн чиглэлийн суур (<code>Alt+дарж</code>) засвар хийвэл нэг талын муруйг бусадтай нь хамааралгүй тохируулна. Дасаад ирвэл Quick Selection-оос хамаагүй нарийн таслалт хийж болно.',
+   warn:'', related:['Selection Tool','Layer Mask','Paths Panel'], bg:'adv'},
+  {id:'clone',name:'Clone Stamp',mn:'Хуулах тамга',cat:['mid','tools'],shortcut:'S',
+   desc:'Зургийн нэг хэсгийг өөр газарт хуулбарлан будах хэрэгсэл. Сонин зүйл арилгахад хэрэглэнэ.',
+   uses:['Объект арилгах','Бүтэц үргэлжлүүлэх','Арьсны дэглэм'],
+   steps:['<code>S</code> дарж Clone Stamp идэвхжүүлнэ','<code>Alt+дарж</code> хуулах эх цэгийг сонгоно','Засварлах газар дээр зурна'],
+   tip:'Clone Stamp-ийг шинэ хоосон давхарга дээр ашиглавал (<code>Sample: All Layers</code> идэвхтэй) эх зурагт огт хүрэлгүй засварлана — энэ бол мэргэжлийн аргачлал. Эх цэгийг засварлаж буй хэсэгтэй ойролцоо, ижил гэрлийн орчноос сонго.',
+   warn:'', related:['Healing Brush','Content-Aware Fill','Patch Tool'], bg:'mid'},
+  {id:'heal',name:'Healing Brush',mn:'Засварлах сойз',cat:['mid','tools'],shortcut:'J',
+   desc:'Арьс дээрх толбо, үрчийлт, хүсээгүй объектуудыг байгалийн гэрлийг хадгалан арилгадаг хэрэгсэл.',
+   uses:['Арьсны засвар','Толбо арилгах','Spot Healing'],
+   steps:['<code>J</code> дарж Healing Brush идэвхжүүлнэ','<code>Alt+дарж</code> эталон цэгийг сонгоно','Арилгах хэсэг дээр зурна','Spot Healing: <code>Alt</code> шаардлагагүй — шууд дарна'],
+   tip:'Spot Healing Brush (<code>J</code> → Options дахь "Spot Healing") нь хамгийн хурдан хэрэгсэл: нэг дарахад автоматаар орчны пикселтэй нийлүүлэн засна. Том хэсэгт Content-Aware горим идэвхтэй Spot Healing ашиглавал Healing Brush-аас ч хурдан. Portrait засварт арьсны сул гэрлийн хэсэгт Hardness 0% сойзоор зөөлнөөр засна.',
+   warn:'', related:['Clone Stamp','Content-Aware Fill','Patch Tool'], bg:'mid'},
+  {id:'patch',name:'Patch Tool',mn:'Нөхөх хэрэгсэл',cat:['mid','tools'],shortcut:'J (давтамжтай)',
+   desc:'Нэг хэсгийг сонгоод өөр газраас авсан пикселээр солих замаар засварлана.',
+   uses:['Арьс засвар','Зурвас арилгах','Арьс нөхөх'],
+   steps:['<code>J</code> → Patch Tool сонгоно','Засварлах хэсгийг тойруулан сонгоно','Сонголтоо эталон газар руу чирнэ','Чирснийхээ дараа <code>Ctrl+D</code> цуцална'],
+   tip:'Content-Aware горим идэвхтэй үед Patch Tool нь хамгийн гайхалтай хэрэгслийн нэг болно. Далайн эрэг дээрх хүнийг арилгах, тэнгэрийн утасны шон хасах зэрэгт нэг л үйлдлээр маш сайн үр дүн гарна. Сонголтоо засварлах хэсгээс хэдэн пиксел өргөн хий.',
+   warn:'', related:['Healing Brush','Clone Stamp'], bg:'mid'},
+  {id:'gradient',name:'Gradient Tool',mn:'Градиент хэрэгсэл',cat:['basic','tools'],shortcut:'G',
+   desc:'Хоёр буюу түүнээс дэх өнгийн жигд шилжилт хийдэг хэрэгсэл.',
+   uses:['Ар дэвсгэр','Маск шилжилт','Гэрэл нэмэх'],
+   steps:['<code>G</code> дарж Gradient идэвхжүүлнэ','Дээд хэсэгт градиент сонгоно','Шилжилтийн чиглэлийг чирж тодорхойлно'],
+   tip:'Layer Mask дээр цагаанаас хар градиент татаж зөөлөн ирмэгтэй нийлмэл зураг хий. Gradient-ийг шулуун чирэхийн тулд <code>Shift</code> дарснаар 45° өнцгөөр хязгаарлагдана. Transparency-тай градиент маск дээр ашигла — хоёр зураг зөөлөн нийлэх арга болно.',
+   warn:'', related:['Layer Mask','Adjustment Layers'], bg:'basic'},
+  {id:'shapes',name:'Shape Tool',mn:'Хэлбэр зурах хэрэгсэл',cat:['basic','tools'],shortcut:'U',
+   desc:'Тэгш өнцөгт, дугуй, олон өнцөгт, шугам зэрэг вектор хэлбэр зурдаг хэрэгсэл.',
+   uses:['Дүрс зурах','Дэвсгэр хэлбэр','Дүрс тэмдэг'],
+   steps:['<code>U</code> дарж Shape Tool идэвхжүүлнэ','Зурагт чирж хэлбэр зурна','<code>Shift</code> дарж тэгш хэлбэр гарна','Properties панелд өнгө, ирмэг тохируулна'],
+   tip:'Shape давхарга нь вектор учир хэдийд ч дахин засаж болно. Тойрог зурахдаа <code>Shift</code> дарж тэгш тойрог (circle) хий. Олон хэлбэрийг нэгтгэх, хасах, огтлолцуулах зэрэг Boolean operations ашиглахад дизайн ажил хурдасна.',
+   warn:'', related:['Pen Tool','Smart Object'], bg:'basic'},
+
+  // ===== ӨНГИЙН ТОХИРУУЛГА =====
+  {id:'adjustment',name:'Adjustment Layers',mn:'Тохируулгын давхарга',cat:['mid','color','layer'],shortcut:'',
+   desc:'Curves, Levels, Hue/Saturation зэрэг өнгийн тохируулгыг устгах боломжтой давхарга хэлбэрт хэрэглэнэ.',
+   uses:['Өнгө тохируулах','Гэрэл/сүүдэр засах','Хар-цагаан'],
+   steps:['<code>Layer → New Adjustment Layer</code> цэс нээнэ','Хэрэгтэй тохируулгаа сонгоно','Properties панелд утгуудыг тохируулна','Маск ашиглан зөвхөн тодорхой хэсэгт нөлөөлүүлнэ'],
+   tip:'Зургийг шууд засварлах (<code>Ctrl+L</code>, <code>Ctrl+M</code>) биш Adjustment Layer ашиглах нь мэргэжлийн стандарт. Учир нь: хэзээд өөрчлөх, унтраах, устгах боломжтой. Нэг давхаргад хэрэглэхийн тулд Clipping Mask (<code>Ctrl+Alt+G</code>) ашигла.',
+   warn:'', related:['Curves','Levels','Hue/Saturation'], bg:'mid'},
+  {id:'curves',name:'Curves',mn:'Тод байдлын муруй',cat:['mid','color'],shortcut:'Ctrl+M',
+   desc:'Зургийн гэрэл, харанхуй, тод байдлыг муруй шугамаар нарийн тохируулна. Мэргэжлийн гол хэрэгсэл.',
+   uses:['Зургийн тод байдал','Өнгийн засвар','S-Curve контраст'],
+   steps:['<code>Ctrl+M</code> эсвэл Adjustment Layer → Curves','Муруйн аль ч цэгийг дарж чирнэ','S-хэлбэр муруй → Контрастыг нэмнэ','RGB-ийн оронд тусдаа сувгийг сонгож өнгийг засна'],
+   tip:'S-муруй бол зургийн контрастыг нэмэх хамгийн түгээмэл арга: муруйн дунд хэсгийн дээрх цэгийг чоно өргөж, доор хэсгийн цэгийг доош татна. Тусдаа сувгийг ашиглан өнгийн засвар хийхдээ: Red суваг дээш → улаан нэмэх, Cyan нэмэх; Blue суваг доош → шаргал/дулаан тон нэмэх.',
+   warn:'', related:['Levels','Adjustment Layers','Color Balance'], bg:'mid'},
+  {id:'levels',name:'Levels',mn:'Гэрлийн түвшин',cat:['mid','color'],shortcut:'Ctrl+L',
+   desc:'Зургийн хамгийн тод, хамгийн харанхуй, дунд өнгийг тохируулж тод байдлыг сайжруулна.',
+   uses:['Тод байдал засах','Гэрэл хэтрэлт засах','Хар цэг тохируулах'],
+   steps:['<code>Ctrl+L</code> дарна','Histogram-г харж хар, цагаан, саарал гулсагч тохируулна','Auto товч дарж автоматаар тохируулна','Output Levels зургийн өнгийн мужийг нарийлна'],
+   tip:'Histogram-ийн хар гулсагчийг баруун тийш чирж "хар цэг" тохируулна — зургийн хамгийн харанхуй хэсэг жинхэнэ хар болж контраст нэмэгдэнэ. Ижил аргаар цагаан гулсагчийг зүүн тийш чирж "цагаан цэг" тохируулна. Хамтад нь ашиглаж зургийн "тод байдлын мужийг" өргөжүүлнэ.',
+   warn:'', related:['Curves','Adjustment Layers'], bg:'mid'},
+  {id:'hue',name:'Hue/Saturation',mn:'Өнгийн цэвэр ба ханалт',cat:['basic','color'],shortcut:'Ctrl+U',
+   desc:'Зургийн өнгийн цэвэр (Hue), ханасан байдал (Saturation), тод байдал (Lightness) тохируулна.',
+   uses:['Өнгийг солих','Бор болгох','Өнгийн эрч нэмэх'],
+   steps:['<code>Ctrl+U</code> дарна','Hue: өнгийг эргүүлнэ','Saturation: өнгийн эрч нэмэх/хасах','Lightness: тод байдлыг тохируулна','Colorize: зурагт монотон өнгө нэмнэ'],
+   tip:'Зөвхөн нэг өнгийг засахдаа Master цэснээс тухайн өнгийг сонго (жишх: Reds, Blues). Хулганы пипет дүрс ашиглан зураг дээрх өнгийг шууд сонгож болно. Saturation = -100 бол хар-цагаан болно — хурдан хар-цагаан хувилбар хийх арга.',
+   warn:'', related:['Color Balance','Vibrance','Curves'], bg:'basic'},
+  {id:'colorbalance',name:'Color Balance',mn:'Өнгийн баланс',cat:['mid','color'],shortcut:'Ctrl+B',
+   desc:'Зургийн харанхуй, дунд, гэрэлт хэсгийн өнгийн тепмературыг тохируулна.',
+   uses:['Дулаан/хүйтэн тон','Өнгийн тохируулга','Гэрлийн өнгө засах'],
+   steps:['<code>Ctrl+B</code> дарна','Shadows/Midtones/Highlights сонгоно','Гулсагчийг тохируулна'],
+   tip:'Cinematic look хийхдээ: Shadows дотор Cyan/Blue чиглэлд бага зэрэг тохируулж, Highlights дотор Red/Yellow чиглэлд тохируулна — энэ нь кино зурагт харагдах "Teal-Orange" гаммыг бий болгоно. Portrait дэх арьсны дулаан өнгийг нэмэхдээ Midtones → Red/Yellow чиглэлд.',
+   warn:'', related:['Hue/Saturation','Curves'], bg:'mid'},
+  {id:'vibrance',name:'Vibrance',mn:'Өнгийн эрч тохируулга',cat:['basic','color'],shortcut:'',
+   desc:'Saturation-тай төстэй боловч аль хэдийн ханасан өнгийг хэт нэмэхгүй тохируулдаг ухаалаг горим.',
+   uses:['Portrait засах','Байгалийн зураг','Өнгийг нэмэх'],
+   steps:['Adjustment Layer → Vibrance нэмнэ','Vibrance гулсагчийг баруун чиглэлд тохируулна','Saturation гулсагчийг багасгана'],
+   tip:'Portrait зурагт Saturation +30 тавихад арьсны өнгө хэт ягаан болдог боловч Vibrance +30 тавихад арьсны өнгийг бараг хөндөлгүй бусад өнгийг тод болгоно. Байгалийн зурагт Vibrance +40, Saturation +10 хослол маш сайн ажилладаг.',
+   warn:'', related:['Hue/Saturation','Curves'], bg:'basic'},
+  {id:'photofilt',name:'Photo Filter',mn:'Зургийн өнгөт шил',cat:['basic','color'],shortcut:'',
+   desc:'Зурагт дулаан, хүйтэн эсвэл өнгөт гэрлийн эффект нэмэх adjustment.',
+   uses:['Warming/Cooling эффект','Атмосфер нэмэх','Кино тон'],
+   steps:['Adjustment Layer → Photo Filter','Filter жагсаалтаас эсвэл өөрийн өнгө сонгоно','Density гулсагчаар эрчийг тохируулна'],
+   tip:'Warming Filter 85 нь нарны жаргалтын гэрлийн тонг дуурайдаг — байгалийн зурагт сайн. Cooling Filter 80 нь өдрийн тэнгэрийн дүр зургийг нэмэгдүүлнэ. Density-г 20–40% хооронд тохируулвал хэт хиймэл харагдахгүй.',
+   warn:'', related:['Color Balance','Hue/Saturation'], bg:'basic'},
+
+  // ===== ШҮҮЛТҮҮР =====
+  {id:'blur',name:'Blur Filters',mn:'Бүдэгрүүлэх шүүлтүүр',cat:['basic','filter'],shortcut:'',
+   desc:'Gaussian Blur, Motion Blur, Radial Blur зэрэг олон хэлбэрийн бүдгэрүүлэх шүүлтүүр.',
+   uses:['Арын дэвсгэр бүдгэрүүлэх','Хөдөлгөөний эффект','Зөөлөн арьс'],
+   steps:['<code>Filter → Blur</code> цэс нээнэ','Gaussian Blur: тэгш бүдгэрэл','Motion Blur: чиглэлтэй бүдгэрэл','Radial Blur: тойрсон бүдгэрэл','Smart Object дээр хэрэглэж засварлах боломж үлдээнэ'],
+   tip:'DSLR камерийн фокусын бүдгэрлийг дуурайхын тулд зөвхөн ар дэвсгэрийг сонгоод Lens Blur (<code>Filter → Blur → Lens Blur</code>) хэрэглэ — Gaussian Blur-аас илүү байгалийн харагдана. Арьсыг зөөлрүүлэхдээ Gaussian Blur + Layer Mask хослол ашигла: нүд, уруулыг маскаар нуувал хурц байх хэрэгтэй хэсэг гэрэлтүүлэгдэнэ.',
+   warn:'', related:['Filters','Smart Object','Sharpen'], bg:'basic'},
+  {id:'sharpen',name:'Sharpen Filters',mn:'Тодруулах шүүлтүүр',cat:['basic','filter'],shortcut:'',
+   desc:'Unsharp Mask, Smart Sharpen зэрэг зургийн тодоог нэмэгдүүлэх шүүлтүүр.',
+   uses:['Зурагт тод байдал нэмэх','Хэвлэлд бэлдэх','Нарийн тодруулга'],
+   steps:['<code>Filter → Sharpen → Unsharp Mask</code>','Amount: хурцлалтын эрч','Radius: нөлөөлөх пиксел зай','Threshold: хамгийн бага ялгаа'],
+   tip:'Хурцлах ажлыг хамгийн сүүлд, зургийн бүх засвар дууссаны дараа хий. Smart Sharpen (<code>Filter → Sharpen → Smart Sharpen</code>) нь Unsharp Mask-аас илүү хяналттай: Remove → Lens Blur горимд ойролцоо дүр байдал гарна. Хэвлэлийн зурагт Amount 100–200%, Radius 0.3–0.5px хэрэглэнэ.',
+   warn:'Хэт хурцлах нь "halo" буюу ирмэгийн эргэн тойронд цайвар зурвас үүсгэнэ — 100% zoom дээр шалгаж хэмжээг хянаж хэрэглэ.',
+   related:['Blur Filters','Camera Raw'], bg:'basic'},
+  {id:'liquidfy',name:'Liquify',mn:'Хэлбэр нугалах хэрэгсэл',cat:['adv','filter'],shortcut:'Ctrl+Shift+X',
+   desc:'Зургийн хэсгийг чирч, татаж, эргүүлж хэлбэрийг өөрчлөх хүчирхэг хэрэгсэл.',
+   uses:['Дүрс засвар','Нүүр тохируулга','Шингэн эффект'],
+   steps:['<code>Ctrl+Shift+X</code> дарна','Forward Warp: хэлбэрийг чирнэ','Bloat/Pucker: томруулах/жижигрүүлэх','Freeze Mask: засварлахгүй хэсгийг хамгаална','Face-Aware Liquify: нүүрийг автоматаар таньж засварлана'],
+   tip:'Ихэнх дизайнер Liquify-г хэтрүүлдэг — жижиг, мэдэгдэхүйц бус өөрчлөлтүүд хийхэд хамгийн сайн үр дүн гарна. Freeze Mask ашиглан нүд, амыг хөрш хэсгийн засваралд нөлөөлөхгүй байлга. Smart Object дээр Liquify хэрэглэвэл хэзээд буцааж болно.',
+   warn:'', related:['Smart Object','Healing Brush'], bg:'adv'},
+  {id:'camraw',name:'Camera Raw',mn:'RAW зургийн засвар',cat:['adv','filter','color'],shortcut:'',
+   desc:'RAW зургийн мэргэжлийн тохируулга. Exposure, White Balance, Tone Curve г.м.',
+   uses:['RAW зураг засвар','Мэргэжлийн тохируулга','Lightroom-тэй адил'],
+   steps:['RAW файл нээхэд автоматаар нээгдэнэ','JPEG зурагт: <code>Filter → Camera Raw Filter</code>','Basic панелд эхний тохируулгыг хийнэ','Тонын муруйг тохируулна','Masks ашиглаж хэсэгт тохируулна'],
+   tip:'Зургийг Camera Raw-д засварлахдаа дараалал чухал: эхлээд White Balance → Exposure → Contrast → Highlights/Shadows → Clarity → Color гэсэн дарааллаар тохируул. RAW файл ашиглах боломжтой бол заавал RAW-аар буулга — JPEG-д аль хэдийн алдагдсан мэдээллийг сэргээж болохгүй.',
+   warn:'', related:['Curves','Adjustment Layers'], bg:'adv'},
+  {id:'neural',name:'Neural Filters',mn:'Хиймэл оюун шүүлтүүр',cat:['adv','filter'],shortcut:'',
+   desc:'AI ашиглан нүүрийн хөгширлийг засах, арьс гоойлгох, зургийн стилийг солих боломжтой.',
+   uses:['Нүүрийн хөгшрөлт','Арьс гоойлгох','Smart Portrait','Style Transfer'],
+   steps:['<code>Filter → Neural Filters</code> нээнэ','Хэрэгтэй шүүлтүүрийг татаж авна','Гулсагчаар эрчийг тохируулна','Output Layer-ийг сонгоно'],
+   tip:'Colorize шүүлтүүр нь хар-цагаан зургийг автоматаар өнгөтөй болгодог — хуучин гэрэл зургийг сэргээхэд гайхалтай. Output-ийг "New Layer" болгон сонговол эх зурагт огт нөлөөлөхгүй. Neural Filters нь интернет холболт шаарддаг.',
+   warn:'Үр дүн нь ямагт нарийн биш — Neural Filters-ийн гаралтыг Healing Brush болон Mask-тай хослуулж нарийлга.',
+   related:['Healing Brush','Liquify'], bg:'adv'},
+  {id:'contentaware',name:'Content-Aware Fill',mn:'Ухаалаг дүүргэлт',cat:['mid','filter','tools'],shortcut:'Shift+F5',
+   desc:'Сонгогдсон хэсгийг хүрээлэн буй орчноос авсан пикселтэй автоматаар дүүргэнэ.',
+   uses:['Объект арилгах','Цоорхой дүүргэх','Ар дэвсгэр сайжруулах'],
+   steps:['Арилгах хэсгийг сонгоно (Lasso/Selection)','<code>Edit → Content-Aware Fill</code> эсвэл <code>Shift+F5</code>','Preview дэлгэцэнд харж тохируулна','OK дарна'],
+   tip:'Content-Aware Fill цонхонд Sampling Area буюу дүүргэлтийн эх болох хэсгийг гараар будаж зааж өгч болно — энэ нь автомат сонголтоос хамаагүй нарийн үр дүн гарна. Жишх: далайн эргийн хоёр талаас ижил бүтэцтэй хэсгийг сонгуулвал дундах хүнийг мэдэгдэхгүй арилгана.',
+   warn:'', related:['Healing Brush','Patch Tool','Clone Stamp'], bg:'mid'},
+
+  // ===== БУСАД =====
+  {id:'transform',name:'Free Transform',mn:'Чөлөөт хэмжээ өөрчлөлт',cat:['basic','tools'],shortcut:'Ctrl+T',
+   desc:'Давхаргыг масштаблах, эргүүлэх, хазайлгах, нугалах боломжтой хувиргалтын хэрэгсэл.',
+   uses:['Хэмжээ өөрчлөх','Эргүүлэх','Перспектив засах'],
+   steps:['<code>Ctrl+T</code> дарна','Булангаас чирж масштаблана','Гадна чирж эргүүлнэ','<code>Ctrl+чирж</code> хазайлгана','<code>Ctrl+Shift+Alt</code> дарж перспектив тохируулна','<code>Enter</code> дарж баталгаажуулна'],
+   tip:'Photoshop CC 2019-аас хойш <code>Shift</code> дарахгүйгээр өнцгийн харьцааг хадгалан масштаблана. Хуучин хувилбарт <code>Shift</code> шаардлагатай. Дахин хэрэглэх Transform-ийг <code>Ctrl+Shift+T</code> дарж давтана — олон объектыг ижил хэмжээгээр томруулахад хэрэгтэй.',
+   warn:'', related:['Smart Object','Move Tool','Warp'], bg:'basic'},
+  {id:'history',name:'History Panel',mn:'Түүхийн самбар',cat:['basic'],shortcut:'Ctrl+Z / Ctrl+Alt+Z',
+   desc:'Хийсэн үйлдлүүдийн түүхийг хадгалж, хэдэн алхам буцах боломж олгоно.',
+   uses:['Алдааг засах','Аль ч цэгт буцах','History Brush'],
+   steps:['<code>Window → History</code> нээнэ','Жагсаалтаас хэдэн алхам буцахыг сонгоно','<code>Ctrl+Z</code> нэг алхам буцна','<code>Ctrl+Alt+Z</code> олон алхам буцна'],
+   tip:'History Snapshot (<code>History самбарын камерийн дүрс</code>) дарж тухайн үеийн байдлыг хадгалж авна — туршилт хийхийн өмнө Snapshot хий, гарсан үр дүнг эхтэй нь харьцуулж болно. Edit → Preferences → Performance дотор History States-ийг 50-ийн оронд 100 болгож нэмэгдүүлж болно.',
+   warn:'Файл хаасан тохиолдолд History бүрэн арилна — чухал алхмуудыг Snapshot хэлбэрт хадгалж аваарай.',
+   related:['Snapshot'], bg:'basic'},
+  {id:'actions',name:'Actions',mn:'Автомат үйлдэл',cat:['adv'],shortcut:'Alt+F9',
+   desc:'Давтагдах үйлдлүүдийг бичиж авч нэг товшилтоор ажиллуулах автоматжуулалт.',
+   uses:['Олон зураг боловсруулах','Batch processing','Хурдасгах'],
+   steps:['<code>Window → Actions</code> нээнэ','Шинэ Action үүсгэнэ','Record товч дарж үйлдлүүдийг хийнэ','Stop товч дарж болино','Тоглуулахдаа Play товч дарна'],
+   tip:'Action-д Function Key (<code>F2</code>–<code>F12</code>) зааж өгвөл нэг товчоор ажиллуулна. Жишх: 100 зургийг ижил хэмжээнд оруулж, watermark нэмж, JPEG-ээр хадгалах үйлдлийг нэг Action болгон бичиж Batch-ээр нэгэн зэрэг ажиллуул — цаг маш их хэмнэнэ.',
+   warn:'', related:['Batch Processing'], bg:'adv'},
+  {id:'channels',name:'Channels',mn:'Сувгийн самбар',cat:['adv','color'],shortcut:'',
+   desc:'RGB, CMYK буюу Alpha сувгуудыг тусад нь засварлах, тодорхой сувгаас сонголт хийх боломж.',
+   uses:['Нарийн сонголт','CMYK хэвлэл','Alpha channel'],
+   steps:['<code>Window → Channels</code> нээнэ','Нэг суваг сонгож тусад нь засварлана','<code>Ctrl+дарж</code> сувгаас сонголт ачаална'],
+   tip:'Үс, ургамал зэрэг нарийн объект таслахдаа: Channels самбарт харж хамгийн их контраст буюу ялгаатай сувгийг (ихэнхдээ Blue суваг) сонго, хуулбарла, Levels/Curves-ээр улам тодруулж, <code>Ctrl+дарж</code> сонголтыг ачаал — Quick Selection-оос хамаагүй нарийн үс таслалт хийнэ.',
+   warn:'', related:['Layer Mask','Selection Tool'], bg:'adv'},
+  {id:'paths',name:'Paths Panel',mn:'Векторын замын самбар',cat:['adv','tools'],shortcut:'',
+   desc:'Pen Tool-оор зурсан векторын замуудыг хадгалж, сонголт эсвэл бүтэц болгон ашиглана.',
+   uses:['Замаас сонголт хийх','Stroke зурах','Замыг хадгалах'],
+   steps:['<code>Window → Paths</code> нээнэ','Pen Tool-оор зам зурна','<code>Ctrl+Enter</code> замаас сонголт хийнэ','Make Work Path сонголтоос зам үүсгэнэ'],
+   tip:'Path-ийг хадгалах нь файлын хэмжээг бага нэмдэг тул олон нарийн сонголтыг хадгалж дахин ашиглах боломж үлдэнэ. Зам дагуу текст бичихдээ Text Tool-оор замын ирмэг дээр дарж — муруй замд дагаж бичих текст болно (лого, circular text).',
+   warn:'', related:['Pen Tool','Layer Mask'], bg:'adv'},
+  {id:'selectmask',name:'Select & Mask',mn:'Сонгох ба маск',cat:['mid','tools'],shortcut:'Alt+Ctrl+R',
+   desc:'Нарийн ирмэг, ялангуяа үс, ургамал зэрэг нарийн объектын сонголтыг нарийлгах хэрэгсэл.',
+   uses:['Үс арилгах','Нарийн ирмэг','Hair masking'],
+   steps:['Ямар нэгэн сонголт хийсний дараа Options дахь <code>Select & Mask</code> дарна','Refine Edge Brush-аар нарийн ирмэгийг сайжруулна','Smart Radius идэвхжүүлнэ','Output горимыг сонгоно'],
+   tip:'View-г "On Black" эсвэл "On White" болгон тохируулвал ирмэгийн чанарыг тодоор харна. Refine Edge Brush-ийн хэмжээг томоор тавиад үсний дээгүүр нэг дорс дарж чирвэл Photoshop AI хэрэглэн нарийн үсийг автоматаар таслана. Output → "New Layer with Layer Mask" сонгоно.',
+   warn:'', related:['Layer Mask','Quick Selection','Channels'], bg:'mid'},
+  {id:'imagesize',name:'Image Size',mn:'Зургийн хэмжээ',cat:['basic'],shortcut:'Ctrl+Alt+I',
+   desc:'Зургийн пиксел хэмжээ болон нягтралыг (DPI/PPI) өөрчилнө.',
+   uses:['Вэб-д бэлдэх','Хэвлэлд бэлдэх','Хэмжээ багасгах'],
+   steps:['<code>Ctrl+Alt+I</code> дарна','Пиксел хэмжээ эсвэл хувийг оруулна','Resample горимыг сонгоно (Preserve Details 2.0 илүү сайн)','OK дарна'],
+   tip:'Вэб-д зориулсан зураг: 72 PPI, RGB өнгө. Хэвлэлд зориулсан зураг: 300 PPI, CMYK өнгө. Зургийг жижигрүүлэхдээ Bicubic Sharper горим ашиглавал хурц байдал хадгалагдана. Томруулахдаа Preserve Details 2.0 (Photoshop CC 2018+) AI ашиглан хамгийн сайн чанар гарна.',
+   warn:'Пиксел зургийн хэмжээг ихэсгэх нь чанарыг бууруулдаг — Smart Object эсвэл вектор ашигла.',
+   related:['Canvas Size','Crop Tool'], bg:'basic'},
+  {id:'canvassize',name:'Canvas Size',mn:'Зурагны талбай',cat:['basic'],shortcut:'Ctrl+Alt+C',
+   desc:'Зургийн агуулгыг өөрчлөлгүй талбайн хэмжээг нэмнэ буюу хасна.',
+   uses:['Хүрээ нэмэх','Зургийн тал нэмэх','Ар дэвсгэр өргөтгөх'],
+   steps:['<code>Ctrl+Alt+C</code> дарна','Шинэ хэмжээ оруулна','Anchor-аас талбай аль тийш нэмэгдэхийг сонгоно','OK дарна'],
+   tip:'Canvas Size-ийн Relative чагтыг идэвхжүүлэвэл тухайн хэмжээг нэмэх/хасах утгаар оруулна (жишх: Width +200px = хоёр талдаа 100px нэмнэ). Шинэ хэсгийн ар дэвсгэрийн өнгийг Canvas Extension Color-аас сонго.',
+   warn:'', related:['Image Size','Crop Tool'], bg:'basic'},
+  {id:'guides',name:'Guides & Grid',mn:'Удирдлага шугам & торлог',cat:['basic'],shortcut:'Ctrl+R / Ctrl+\'',
+   desc:'Зурагт байршлыг нарийн тохируулахад туслах удирдлага шугам болон торлог гаргана.',
+   uses:['Дизайн зэрэгцүүлэх','Нарийн байршлуулалт','Layout'],
+   steps:['<code>Ctrl+R</code> дарж Ruler гаргана','Ruler-аас чирж Guide үүсгэнэ','<code>View → Snap</code> идэвхжүүлнэ','<code>Ctrl+\'</code> Grid гаргана'],
+   tip:'Guide-уудыг хэвлэхгүй — зөвхөн дэлгэцэнд харагдана. Тодорхой байрлалд Guide тавихдаа <code>View → New Guide</code> цэсээс пиксел утгыг оруулна. Бүх Guide-уудыг нэгэн зэрэг арилгахдаа <code>View → Clear Guides</code> дарна.',
+   warn:'', related:['Move Tool','Align'], bg:'basic'},
+  {id:'save',name:'Save for Web',mn:'Вэбд зориулан хадгалах',cat:['basic'],shortcut:'Ctrl+Shift+Alt+S',
+   desc:'Зургийг вэб-д тохирсон хэлбэрт (JPEG, PNG, GIF, WebP) чанарыг хадгалан хэмжээг багасгаж хадгална.',
+   uses:['Вэб зураг','Email зураг','Хэмжээ оновчтойлгох'],
+   steps:['<code>Ctrl+Shift+Alt+S</code> дарна','Формат сонгоно (JPEG, PNG-24, GIF)','Чанарын гулсагчийг тохируулна','Preview харж OK дарна'],
+   tip:'Save for Web цонхонд 2-Up эсвэл 4-Up харахад эх зурагтай харьцуулан файлын хэмжээ болон чанарыг шууд харна. JPEG 60–80% нь ихэнх вэб зурагт нүдэнд мэдэгдэхгүй алдагдалтай боловч файлыг 3–5 дахин жижигрүүлдэг. Ил тунгалаг дэвсгэртэй зурагт PNG-24 хэрэглэ.',
+   warn:'', related:['Image Size','Export As'], bg:'basic'},
+];
+
+let activeFilter = 'all';
+let activeSearch = '';
+
+function tagClass(cat){ return cat.includes('basic')?'tag-basic':cat.includes('mid')?'tag-mid':'tag-adv'; }
+function tagLabel(cat){ return cat.includes('basic')?'Хялбар':cat.includes('mid')?'Дунд':'Хүнд'; }
+function thumbClass(cat){ return cat.includes('basic')?'thumb-basic':cat.includes('mid')?'thumb-mid':'thumb-adv'; }
+
+function drawSVG(id){
+  const c = '#31A8FF';
+  const shapes = {
+    layers: `<rect x="10" y="46" width="60" height="9" rx="1.5" fill="#3D3D3D" stroke="#555" stroke-width="0.5"/><rect x="14" y="47.5" width="6" height="6" rx="0.5" fill="${c}" opacity="0.7"/><rect x="10" y="33" width="60" height="9" rx="1.5" fill="#4A4A4A" stroke="#666" stroke-width="0.5"/><rect x="14" y="34.5" width="6" height="6" rx="0.5" fill="${c}"/><rect x="10" y="20" width="60" height="9" rx="1.5" fill="#555" stroke="#777" stroke-width="0.5"/><rect x="14" y="21.5" width="6" height="6" rx="0.5" fill="${c}" opacity="0.4"/>`,
+    layermask: `<rect x="14" y="18" width="36" height="44" rx="2" fill="#2C2C2C" stroke="#555" stroke-width="1"/><rect x="50" y="18" width="18" height="44" rx="1" fill="white" opacity="0.85" stroke="#555" stroke-width="1"/><line x1="50" y1="18" x2="50" y2="62" stroke="#888" stroke-width="1.5"/><ellipse cx="32" cy="40" rx="8" ry="10" fill="${c}" opacity="0.7"/>`,
+    clippingmask: `<rect x="14" y="38" width="52" height="22" rx="3" fill="${c}" opacity="0.5" stroke="${c}" stroke-width="1"/><path d="M14 38 Q40 14 66 38" fill="${c}" opacity="0.85"/><line x1="10" y1="62" x2="18" y2="62" stroke="${c}" stroke-width="1.5"/>`,
+    blendmodes: `<circle cx="32" cy="40" r="18" fill="${c}" opacity="0.45"/><circle cx="50" cy="40" r="18" fill="white" opacity="0.15"/><ellipse cx="41" cy="40" rx="9" ry="18" fill="white" opacity="0.2"/>`,
+    smartobj: `<rect x="18" y="22" width="36" height="30" rx="3" fill="#2A2A2A" stroke="${c}" stroke-width="1.5"/><rect x="24" y="30" width="36" height="30" rx="3" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/><circle cx="36" cy="37" r="5" fill="none" stroke="${c}" stroke-width="1.5"/><line x1="39" y1="42" x2="44" y2="47" stroke="${c}" stroke-width="1.5" stroke-linecap="round"/>`,
+    grouplink: `<rect x="10" y="18" width="60" height="8" rx="1.5" fill="#555"/><rect x="16" y="30" width="48" height="7" rx="1" fill="#404040"/><rect x="16" y="41" width="48" height="7" rx="1" fill="#404040"/><line x1="19" y1="26" x2="19" y2="30" stroke="#777" stroke-width="1"/><line x1="25" y1="26" x2="25" y2="41" stroke="#777" stroke-width="1"/><line x1="25" y1="34" x2="32" y2="34" stroke="#777" stroke-width="1"/><line x1="25" y1="44" x2="32" y2="44" stroke="#777" stroke-width="1"/>`,
+    move: `<path d="M40 16 L40 64 M16 40 L64 40" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/><polygon points="40,12 36,22 44,22" fill="${c}"/><polygon points="40,68 36,58 44,58" fill="${c}"/><polygon points="12,40 22,36 22,44" fill="${c}"/><polygon points="68,40 58,36 58,44" fill="${c}"/>`,
+    selection: `<rect x="16" y="16" width="48" height="48" rx="2" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="4,3"/><rect x="13.5" y="13.5" width="5" height="5" fill="${c}"/><rect x="61.5" y="13.5" width="5" height="5" fill="${c}"/><rect x="13.5" y="61.5" width="5" height="5" fill="${c}"/><rect x="61.5" y="61.5" width="5" height="5" fill="${c}"/>`,
+    lasso: `<path d="M18 52 C12 32 28 12 46 18 C64 24 70 48 52 60 C38 70 22 66 18 52Z" fill="${c}" fill-opacity="0.15" stroke="${c}" stroke-width="2" stroke-dasharray="5,3"/>`,
+    quickselect: `<circle cx="38" cy="40" r="20" fill="${c}" fill-opacity="0.12" stroke="${c}" stroke-width="2"/><path d="M30 40L36 46L50 32" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="58" cy="24" r="6" fill="none" stroke="${c}" stroke-width="1.5"/><line x1="63" y1="28" x2="67" y2="32" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`,
+    magicwand: `<circle cx="30" cy="38" r="16" fill="${c}" fill-opacity="0.2" stroke="${c}" stroke-width="1.5" stroke-dasharray="4,3"/><line x1="42" y1="50" x2="62" y2="70" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="M26 20L28 26L34 28L28 30L26 36L24 30L18 28L24 26Z" fill="${c}"/>`,
+    crop: `<rect x="20" y="16" width="42" height="42" rx="1" fill="none" stroke="${c}" stroke-width="2"/><line x1="8" y1="24" x2="20" y2="24" stroke="${c}" stroke-width="2"/><line x1="8" y1="50" x2="20" y2="50" stroke="${c}" stroke-width="2"/><line x1="52" y1="58" x2="52" y2="72" stroke="${c}" stroke-width="2"/><line x1="28" y1="58" x2="28" y2="72" stroke="${c}" stroke-width="2"/>`,
+    text: `<path d="M20 24 L60 24 M40 24 L40 60 M32 60 L48 60" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
+    pentool: `<path d="M18 64 C26 36 52 22 66 14" fill="none" stroke="${c}" stroke-width="2"/><circle cx="18" cy="64" r="4.5" fill="${c}"/><circle cx="42" cy="38" r="3.5" fill="none" stroke="${c}" stroke-width="2"/><circle cx="66" cy="14" r="4.5" fill="${c}"/><line x1="32" y1="51" x2="24" y2="59" stroke="${c}" stroke-width="1.5" opacity="0.5"/>`,
+    brush: `<path d="M58 14L26 50Q20 58 14 60Q20 52 22 46L54 12Z" fill="${c}" opacity="0.85"/><path d="M54 12L62 20" stroke="${c}" stroke-width="2"/><ellipse cx="14" cy="62" rx="7" ry="5" fill="${c}" opacity="0.5"/>`,
+    eraser: `<rect x="18" y="28" width="44" height="22" rx="4" fill="none" stroke="${c}" stroke-width="2"/><rect x="18" y="38" width="44" height="12" rx="0 0 4 4" fill="${c}" opacity="0.35"/><line x1="18" y1="38" x2="62" y2="38" stroke="${c}" stroke-width="1.5"/>`,
+    clone: `<circle cx="28" cy="42" r="16" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="4,2"/><circle cx="52" cy="42" r="16" fill="${c}" fill-opacity="0.2" stroke="${c}" stroke-width="1.5"/>`,
+    heal: `<circle cx="40" cy="40" r="20" fill="none" stroke="${c}" stroke-width="2"/><line x1="40" y1="28" x2="40" y2="52" stroke="${c}" stroke-width="3" stroke-linecap="round"/><line x1="28" y1="40" x2="52" y2="40" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
+    patch: `<path d="M22 52 C16 38 24 20 40 18 C56 16 66 32 60 48 C54 62 28 64 22 52Z" fill="${c}" fill-opacity="0.15" stroke="${c}" stroke-width="2"/><path d="M26 50 C22 38 30 24 40 22" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="3,2"/>`,
+    gradient: `<defs><linearGradient id="grd1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="${c}"/><stop offset="100%" stop-color="#1C1C1C"/></linearGradient></defs><rect x="10" y="26" width="60" height="28" rx="3" fill="url(#grd1)"/>`,
+    shapes: `<rect x="10" y="22" width="36" height="28" rx="3" fill="none" stroke="${c}" stroke-width="2"/><circle cx="54" cy="46" r="16" fill="${c}" fill-opacity="0.2" stroke="${c}" stroke-width="2"/>`,
+    adjustment: `<path d="M14 58 Q28 24 42 40 Q56 56 70 18" fill="none" stroke="${c}" stroke-width="2.5"/><line x1="14" y1="62" x2="70" y2="62" stroke="#555" stroke-width="1.5"/><line x1="14" y1="62" x2="14" y2="14" stroke="#555" stroke-width="1.5"/>`,
+    curves: `<path d="M14 64 C20 64 28 18 42 40 C56 62 62 12 68 12" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="42" cy="40" r="4" fill="${c}"/><line x1="14" y1="64" x2="14" y2="12" stroke="#555" stroke-width="1"/><line x1="14" y1="64" x2="70" y2="64" stroke="#555" stroke-width="1"/>`,
+    levels: `<line x1="14" y1="64" x2="66" y2="64" stroke="#555" stroke-width="1"/><rect x="18" y="28" width="5" height="36" rx="1" fill="${c}" opacity="0.9"/><rect x="27" y="36" width="5" height="28" rx="1" fill="${c}" opacity="0.65"/><rect x="36" y="22" width="5" height="42" rx="1" fill="${c}"/><rect x="45" y="40" width="5" height="24" rx="1" fill="${c}" opacity="0.5"/><rect x="54" y="30" width="5" height="34" rx="1" fill="${c}" opacity="0.75"/>`,
+    hue: `<circle cx="40" cy="40" r="24" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="5,3"/><line x1="40" y1="16" x2="40" y2="22" stroke="${c}" stroke-width="2"/><circle cx="40" cy="40" r="6" fill="${c}" opacity="0.6"/>`,
+    colorbalance: `<rect x="12" y="30" width="16" height="20" rx="2" fill="#E87070" opacity="0.8"/><rect x="32" y="30" width="16" height="20" rx="2" fill="#70C070" opacity="0.8"/><rect x="52" y="30" width="16" height="20" rx="2" fill="${c}" opacity="0.8"/>`,
+    vibrance: `<circle cx="40" cy="40" r="12" fill="${c}"/><circle cx="40" cy="40" r="20" fill="none" stroke="${c}" stroke-width="2" opacity="0.55"/><circle cx="40" cy="40" r="28" fill="none" stroke="${c}" stroke-width="1" opacity="0.3"/>`,
+    photofilt: `<rect x="12" y="14" width="56" height="52" rx="4" fill="#2C2C2C" stroke="#555" stroke-width="1"/><rect x="12" y="14" width="56" height="52" rx="4" fill="${c}" opacity="0.3"/><circle cx="26" cy="28" r="5" fill="white" opacity="0.4"/>`,
+    blur: `<circle cx="40" cy="40" r="22" fill="#2A2A2A"/><circle cx="40" cy="40" r="22" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="3,4" opacity="0.8"/>`,
+    sharpen: `<polygon points="40,14 66,62 14,62" fill="none" stroke="${c}" stroke-width="2"/><line x1="40" y1="20" x2="40" y2="54" stroke="${c}" stroke-width="1.5" opacity="0.6"/>`,
+    liquidfy: `<path d="M22 58 C26 30 36 22 40 42 C44 62 54 28 60 18" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
+    camraw: `<rect x="14" y="20" width="52" height="38" rx="5" fill="#222" stroke="${c}" stroke-width="1.5"/><circle cx="40" cy="39" r="12" fill="none" stroke="${c}" stroke-width="2"/><circle cx="40" cy="39" r="5" fill="${c}"/><rect x="28" y="12" width="10" height="8" rx="2" fill="#333" stroke="${c}" stroke-width="1"/>`,
+    neural: `<rect x="14" y="20" width="52" height="38" rx="5" fill="#222" stroke="#555" stroke-width="1"/><path d="M22 39Q26 29 30 39Q34 49 38 39Q42 29 46 39Q50 49 54 39Q58 29 62 39" fill="none" stroke="${c}" stroke-width="2"/><circle cx="22" cy="39" r="3" fill="${c}"/><circle cx="62" cy="39" r="3" fill="${c}"/>`,
+    contentaware: `<rect x="14" y="14" width="52" height="52" rx="4" fill="#222" stroke="#555" stroke-width="1"/><rect x="28" y="28" width="24" height="24" rx="2" fill="${c}" opacity="0.2" stroke="${c}" stroke-width="1.5" stroke-dasharray="4,2"/><path d="M28 44Q36 28 52 36" fill="none" stroke="${c}" stroke-width="2"/>`,
+    transform: `<rect x="20" y="20" width="40" height="40" rx="2" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="5,3"/><rect x="17" y="17" width="7" height="7" fill="${c}"/><rect x="56" y="17" width="7" height="7" fill="${c}"/><rect x="17" y="56" width="7" height="7" fill="${c}"/><rect x="56" y="56" width="7" height="7" fill="${c}"/><rect x="36.5" y="17" width="7" height="7" fill="${c}" opacity="0.5"/>`,
+    history: `<path d="M40 18 A22 22 0 1 0 22 34" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/><polygon points="16,26 16,42 28,34" fill="${c}"/><line x1="40" y1="28" x2="40" y2="42" stroke="${c}" stroke-width="2"/><line x1="40" y1="42" x2="48" y2="48" stroke="${c}" stroke-width="2"/>`,
+    actions: `<rect x="14" y="20" width="52" height="7" rx="2" fill="${c}" opacity="0.85"/><rect x="14" y="32" width="52" height="7" rx="2" fill="${c}" opacity="0.55"/><rect x="14" y="44" width="52" height="7" rx="2" fill="${c}" opacity="0.35"/><polygon points="62,56 74,60 62,64" fill="${c}"/>`,
+    channels: `<rect x="12" y="18" width="14" height="44" rx="2" fill="#E87070" opacity="0.8"/><rect x="30" y="26" width="14" height="36" rx="2" fill="#70C070" opacity="0.8"/><rect x="48" y="14" width="14" height="48" rx="2" fill="${c}" opacity="0.8"/>`,
+    paths: `<path d="M18 62 C22 32 58 26 64 14" fill="none" stroke="${c}" stroke-width="2"/><circle cx="18" cy="62" r="5" fill="${c}"/><circle cx="40" cy="38" r="4" fill="none" stroke="${c}" stroke-width="2"/><circle cx="64" cy="14" r="5" fill="${c}"/>`,
+    selectmask: `<path d="M20 56 C16 38 26 18 40 16 C54 14 62 32 62 46 C62 58 52 66 40 66" fill="${c}" fill-opacity="0.12" stroke="${c}" stroke-width="2" stroke-dasharray="5,3"/><path d="M40 12 C30 16 22 14 18 20" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
+    imagesize: `<rect x="14" y="20" width="52" height="40" rx="4" fill="#222" stroke="${c}" stroke-width="1.5"/><line x1="28" y1="20" x2="28" y2="60" stroke="${c}" stroke-width="1" opacity="0.3"/><line x1="14" y1="36" x2="66" y2="36" stroke="${c}" stroke-width="1" opacity="0.3"/><text x="20" y="52" font-family="monospace" font-size="10" fill="${c}" font-weight="bold">px</text>`,
+    canvassize: `<rect x="8" y="8" width="64" height="64" rx="3" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="4,2"/><rect x="22" y="22" width="36" height="36" rx="2" fill="${c}" opacity="0.4"/><rect x="20" y="20" width="40" height="40" rx="2" fill="none" stroke="${c}" stroke-width="1.5"/>`,
+    guides: `<line x1="8" y1="32" x2="72" y2="32" stroke="${c}" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.7"/><line x1="38" y1="8" x2="38" y2="72" stroke="${c}" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.7"/><rect x="22" y="16" width="32" height="32" rx="2" fill="none" stroke="${c}" stroke-width="1.5" opacity="0.4"/>`,
+    save: `<rect x="16" y="14" width="48" height="52" rx="3" fill="#222" stroke="${c}" stroke-width="1.5"/><rect x="24" y="44" width="32" height="22" rx="0 0 2 2" fill="${c}" opacity="0.3"/><rect x="28" y="14" width="24" height="16" rx="0" fill="${c}" opacity="0.5"/><rect x="40" y="28" width="8" height="6" rx="1" fill="#222"/>`,
+  };
+  const s = shapes[id] || shapes['layers'];
+  return `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+
+function buildGrid(list){
+  const grid = document.getElementById('cardGrid');
+  const empty = document.getElementById('emptyState');
+  // result count removed
+  if(!list.length){ grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  grid.innerHTML = list.map(t=>`
+    <div class="card" onclick="openModal('${t.id}')">
+      <div class="card-thumb">${drawSVG(t.id)}</div>
+      <div class="card-body">
+        <div class="card-header-row">
+          <div class="card-name">${t.name}</div>
+          ${t.shortcut ? `<span class="shortcut-badge">${t.shortcut}</span>` : ''}
+        </div>
+        <div class="card-mn">${t.mn}</div>
+        <div class="card-desc">${t.desc}</div>
+        <div class="card-footer">
+          <span class="tag ${tagClass(t.cat)}">${tagLabel(t.cat)}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('totalCount').textContent = TOOLS.length + ' функц';
+}
+
+function applyFilters(){
+  activeSearch = document.getElementById('searchInput').value.toLowerCase();
+  const list = TOOLS.filter(t=>{
+    const matchCat = activeFilter==='all' || t.cat.includes(activeFilter);
+    const matchQ = !activeSearch || t.name.toLowerCase().includes(activeSearch) || t.mn.toLowerCase().includes(activeSearch) || t.desc.toLowerCase().includes(activeSearch);
+    return matchCat && matchQ;
+  });
+  buildGrid(list);
+}
+
+function setFilter(f, btn){
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+
+let currentTool = null;
+let videoPlaying = false;
+
+function openModal(id){
+  const t = TOOLS.find(x=>x.id===id);
+  if(!t) return;
+  currentTool = t;
+  videoPlaying = false;
+  document.getElementById('mTitle').textContent = t.name;
+  document.getElementById('mSub').textContent = t.mn + ' — ' + t.desc;
+  document.getElementById('mShortcut').textContent = t.shortcut || '—';
+  document.getElementById('mTagEl').innerHTML = `<span class="tag ${tagClass(t.cat)}">${tagLabel(t.cat)}</span>`;
+  document.getElementById('mUses').innerHTML = t.uses.map(u=>`<span class="use-pill">${u}</span>`).join('');
+  document.getElementById('mSteps').innerHTML = t.steps.map((s,i)=>`<li class="step-item"><div class="step-num">${i+1}</div><div class="step-text">${s}</div></li>`).join('');
+  document.getElementById('mTip').innerHTML = t.tip ? `<div class="tip-box"><strong>💡 Зөвлөгөө</strong><p>${t.tip}</p></div>` : '';
+  document.getElementById('mWarn').innerHTML = t.warn ? `<div class="warning-box"><strong>⚠️ Анхаар</strong><p>${t.warn}</p></div>` : '';
+  document.getElementById('mRelated').innerHTML = t.related.map(r=>`<span class="use-pill" style="cursor:pointer" onclick="openFromRelated('${r}')">${r}</span>`).join('');
+  document.getElementById('mVideo').innerHTML = `<div class="play-circle"><svg viewBox="0 0 24 24" fill="white" width="22" height="22"><polygon points="5,3 19,12 5,21"/></svg></div><div class="modal-video-label">${t.name} — YouTube дээр үзэх (товших)</div>`;
+  document.getElementById('mVideo').onclick = openYouTube;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.querySelector('.modal').scrollTop = 0;
+}
+
+function openFromRelated(name){
+  const t = TOOLS.find(x=>x.name===name);
+  if(t) openModal(t.id);
+}
+
+function openYouTube(){
+  if(!currentTool) return;
+  const query = encodeURIComponent('Adobe Photoshop ' + currentTool.name + ' tutorial');
+  window.open('https://www.youtube.com/results?search_query=' + query, '_blank');
+}
+
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function handleOverlayClick(e){
+  if(e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+buildGrid(TOOLS);
+</script>
+</body>
+</html>
